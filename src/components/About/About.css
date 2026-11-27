@@ -1,0 +1,203 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: flex-start;
+}
+
+.about-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  text-align: left;
+}
+
+.about-intro-text {
+  font-family: var(--font-luxury);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  color: var(--accent-gold);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.about-body-text {
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Passion Cards */
+.passion-cards {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.passion-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  border-color: rgba(223, 186, 115, 0.2);
+  border-radius: 9999px;
+  cursor: default;
+  transition: all var(--transition-fast);
+}
+
+.passion-card:hover {
+  background: rgba(223, 186, 115, 0.08);
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+.about-highlights-title {
+  font-family: var(--font-luxury);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Highlights Grid */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.highlight-item {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-left: 2px solid var(--accent-gold);
+  background: rgba(223, 186, 115, 0.02);
+  border-radius: 0 8px 8px 0;
+  transition: background var(--transition-fast);
+}
+
+.highlight-item:hover {
+  background: rgba(223, 186, 115, 0.05);
+}
+
+.highlight-num {
+  font-family: var(--font-luxury);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.highlight-label {
+  font-size: clamp(0.78rem, 1.5vw, 0.85rem);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Right Column: Education & Goals Cards */
+.about-cards-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.info-luxury-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(223, 186, 115, 0.1);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-slow);
+}
+
+.info-luxury-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent-gradient);
+  opacity: 0.3;
+}
+
+.info-luxury-card:hover {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  color: var(--accent-gold);
+}
+
+.info-card-title {
+  font-family: var(--font-luxury);
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.info-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.info-sub-item {
+  border-left: 1px solid rgba(223, 186, 115, 0.15);
+  padding-left: 1rem;
+}
+
+.info-sub-title {
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
+  color: var(--text-primary);
+}
+
+.info-sub-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-gold-dark);
+  margin-bottom: 0.2rem;
+}
+
+.info-sub-desc {
+  font-size: clamp(0.82rem, 1.6vw, 0.9rem);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+}

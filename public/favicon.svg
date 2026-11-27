@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Glow and Gradient Definitions -->
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfba73" />
+      <stop offset="30%" stop-color="#f7e5be" />
+      <stop offset="70%" stop-color="#c5a059" />
+      <stop offset="100%" stop-color="#9a7638" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Hexagon Border with Glow -->
+  <path d="M50 8 L88 30 L88 70 L50 92 L12 70 L12 30 Z" stroke="url(#gold-grad)" stroke-width="5" fill="rgba(10, 10, 10, 0.85)" filter="url(#glow)" stroke-linejoin="round" />
+  
+  <!-- Left Code Bracket -->
+  <path d="M34 38 L22 50 L34 62" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Right Code Bracket -->
+  <path d="M66 38 L78 50 L66 62" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Center Stylized Letter R -->
+  <path d="M46 36 V64" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" />
+  <path d="M46 36 H54 C59 36 59 48 54 48 H46" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M50 48 L56 64" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" />
+</svg>
