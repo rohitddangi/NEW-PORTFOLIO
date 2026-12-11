@@ -1,38 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Menu, X, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ThemeToggle from './ThemeToggle.jsx';
 import './Navbar.css';
 
 const navItems = [
-  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
-
-const mobileMenuVariants = {
-  hidden: { opacity: 0, y: -16, scale: 0.97 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.04 },
-  },
-  exit: {
-    opacity: 0,
-    y: -10,
-    scale: 0.97,
-    transition: { duration: 0.2, ease: 'easeIn' },
-  },
-};
-
-const mobileItemVariants = {
-  hidden: { opacity: 0, x: -12 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.25 } },
-};
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
@@ -40,130 +19,161 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 16);
 
-    const spySections = () => {
-      const scrollPos = window.scrollY + 120;
-      for (let i = 0; i < navItems.length; i++) {
+      if (y < 220) {
+        setActiveSection('home');
+        return;
+      }
+
+      const scrollPos = y + 140;
+      for (let i = navItems.length - 1; i >= 0; i--) {
         const el = document.getElementById(navItems[i].id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(navItems[i].id);
-            break;
-          }
+        if (el && scrollPos >= el.offsetTop) {
+          setActiveSection(navItems[i].id);
+          break;
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('scroll', spySections, { passive: true });
-    handleScroll();
-    spySections();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('scroll', spySections);
-    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on outside click
   useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
     const handleOutside = (e) => {
-      if (mobileMenuOpen && !e.target.closest('.navbar') && !e.target.closest('.mobile-nav-panel')) {
+      if (mobileMenuOpen && !e.target.closest('.site-navbar') && !e.target.closest('.mobile-drawer')) {
         setMobileMenuOpen(false);
       }
     };
+    window.addEventListener('keydown', handleKey);
     document.addEventListener('click', handleOutside);
-    return () => document.removeEventListener('click', handleOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.removeEventListener('click', handleOutside);
+    };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (id) => {
+  const scrollToSection = (id) => {
     setMobileMenuOpen(false);
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
-      window.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' });
+      window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
     }
   };
 
   return (
     <>
-      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="container nav-container">
-          <div
-            className="nav-logo"
-            onClick={() => handleNavClick('home')}
-            style={{ cursor: 'pointer' }}
-            aria-label="Go to top"
+      <header className={`site-navbar ${isScrolled ? 'scrolled' : ''}`}>
+        <div className="container nav-inner">
+          <a
+            href="#home"
+            className="nav-brand"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('home');
+            }}
+            aria-label="Rohit Dangi — Back to top"
           >
-            <span className="gradient-text">RD</span>
-            <span className="logo-dot" />
-          </div>
+            <span className="brand-mark">RD</span>
+            <span className="brand-name">Rohit Dangi</span>
+          </a>
 
-          {/* Desktop Nav */}
-          <ul className="nav-links">
-            {navItems.map((item) => (
-              <li
-                key={item.id}
-                className={`nav-item ${activeSection === item.id ? 'active' : ''}`}
-              >
-                <a
-                  href={`#${item.id}`}
-                  onClick={(e) => { e.preventDefault(); handleNavClick(item.id); }}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="nav-actions">
-            <button
-              className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileMenuOpen
-                  ? <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}><X size={22} /></motion.span>
-                  : <motion.span key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.18 }}><Menu size={22} /></motion.span>
-                }
-              </AnimatePresence>
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Nav Panel */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            className="mobile-nav-panel"
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-          >
-            <ul className="mobile-nav-links">
+          <nav aria-label="Primary navigation" className="nav-desktop">
+            <ul className="nav-list">
               {navItems.map((item) => (
-                <motion.li
-                  key={item.id}
-                  className={`mobile-nav-item ${activeSection === item.id ? 'active' : ''}`}
-                  variants={mobileItemVariants}
-                >
+                <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(item.id); }}
+                    className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.id);
+                    }}
                   >
                     {item.label}
                   </a>
-                </motion.li>
+                </li>
               ))}
             </ul>
+          </nav>
+
+          <div className="nav-actions">
+            <ThemeToggle />
+
+            <a
+              href="/assets/Rohit_Dangi_Resume.pdf"
+              download="Rohit_Dangi_Resume.pdf"
+              className="btn btn-primary nav-resume-btn"
+              aria-label="Download Resume PDF"
+            >
+              <Download size={15} />
+              <span>Resume</span>
+            </a>
+
+            <button
+              type="button"
+              className="mobile-toggle-btn"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="mobile-drawer"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <nav aria-label="Mobile navigation">
+              <ul className="mobile-nav-list">
+                {navItems.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(item.id);
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="mobile-drawer-footer">
+              <a
+                href="/assets/Rohit_Dangi_Resume.pdf"
+                download="Rohit_Dangi_Resume.pdf"
+                className="btn btn-primary"
+                style={{ width: '100%' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Download size={16} />
+                <span>Download Resume</span>
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

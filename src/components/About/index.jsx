@@ -1,126 +1,149 @@
-import React from 'react';
-import { BookOpen, Target, Code2, Cpu } from 'lucide-react';
+import { Code2, Cpu, Compass, Sparkles, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './About.css';
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
+const pillars = [
+  {
+    icon: Code2,
+    title: 'Java & DSA Problem Solving',
+    description:
+      'Building strong algorithmic thinking, Object-Oriented Programming (OOP) principles, and core data structures in Java alongside C and Python.',
+  },
+  {
+    icon: Compass,
+    title: 'Full-Stack Web Engineering',
+    description:
+      'Designing and shipping responsive, user-friendly interfaces with React, JavaScript, HTML/CSS, and backend APIs using Node.js, Express, and MongoDB.',
+  },
+  {
+    icon: Cpu,
+    title: 'AI / ML Exploration',
+    description:
+      'Studying Artificial Intelligence & Machine Learning fundamentals in my B.Tech CSE (AI & ML) curriculum and exploring practical LLM-powered web workflows.',
+  },
+];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
-};
-
-const stats = [
-  { num: '5+', label: 'Web Projects Completed' },
-  { num: '98%', label: 'Average Page Performance' },
-  { num: '300+', label: 'GitHub Contributions' },
-  { num: '100%', label: 'Learning & Adaptability' },
+const targetRoles = [
+  'Software Development Internships',
+  'Web Development Internships',
+  'Full-Stack Developer Roles',
+  'Java Developer Roles',
+  'AI / ML Opportunities',
+  'Campus & Off-Campus Placements',
 ];
 
 export default function About() {
   return (
-    <section id="about" className="reveal">
+    <section id="about" className="portfolio-section">
       <div className="container">
-        <div className="section-glass-wrap">
-          <div className="section-header">
-            <span className="section-subtitle">01 . My Story</span>
-            <h2 className="section-title">About Me</h2>
-            <p className="section-description">
-              A builder dedicated to clean architecture, interactive animations, and responsive software design.
-            </p>
-          </div>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="section-eyebrow">01 / About Me</span>
+          <h2 className="section-title">Engineering mindset, continuous learning.</h2>
+          <p className="section-description">
+            Combining core computer science fundamentals with practical full-stack web development
+            to build useful, clean, and reliable software.
+          </p>
+        </motion.div>
 
+        <div className="about-layout">
+          {/* Left Narrative */}
           <motion.div
-            className="about-grid"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
+            className="about-story surface-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5 }}
           >
-            {/* Left: Bio */}
-            <div className="about-narrative">
-              <motion.h3 className="about-intro-text" variants={itemVariants}>
-                Hi, I'm Rohit Dangi — a 2nd-Year B.Tech CSE (AI &amp; ML) Student and Aspiring Full-Stack Developer. I build modern, responsive, and interactive web applications while continuously learning new technologies and working on real-world projects. 🚀
-              </motion.h3>
+            <h3 className="about-lead">
+              I&apos;m a 2nd-year B.Tech CSE (AI &amp; ML) student focused on becoming a well-rounded
+              Software Developer.
+            </h3>
 
-              <motion.p className="about-body-text" variants={itemVariants}>
-                My expertise spans Web Development with HTML, CSS, JavaScript, React, and Tailwind CSS. I also work with C Programming, Core Java, and Python, which strengthens my problem-solving and programming fundamentals. I'm passionate about the intersection of <strong style={{ color: 'var(--accent-gold)' }}>Web Development</strong> and <strong style={{ color: 'var(--accent-gold)' }}>AI & Machine Learning</strong>.
-              </motion.p>
+            <p className="about-paragraph">
+              My journey in software development sits at the intersection of structured problem
+              solving and practical application building. Alongside my coursework, I am actively
+              strengthening my foundations in <strong>Java</strong>,{' '}
+              <strong>Data Structures and Algorithms (DSA)</strong>, and{' '}
+              <strong>Object-Oriented Programming</strong>—complemented by experience in{' '}
+              <strong>C</strong> and <strong>Python</strong>.
+            </p>
 
-              <motion.p className="about-body-text" variants={itemVariants}>
-                I am currently focused on building real-world projects, expanding my full-stack development skills, and exploring AI-powered applications. My goal is to become a skilled Software Engineer capable of creating impactful digital products and scalable applications.
-              </motion.p>
+            <p className="about-paragraph">
+              On the web side, I enjoy turning ideas into responsive, user-friendly applications
+              using <strong>HTML, CSS, JavaScript, and React</strong>, backed by{' '}
+              <strong>Node.js, Express, and database fundamentals</strong>. I also have a strong
+              interest in <strong>AI and Machine Learning</strong> and enjoy exploring how intelligent
+              features can make everyday software more helpful.
+            </p>
 
-              {/* Passion Cards */}
-              <motion.div className="passion-cards" variants={itemVariants}>
-                <div className="passion-card glass-card">
-                  <Code2 size={20} />
-                  <span>Web Development</span>
-                </div>
-                <div className="passion-card glass-card">
-                  <Cpu size={20} />
-                  <span>AI &amp; Machine Learning</span>
-                </div>
-              </motion.div>
+            <p className="about-paragraph">
+              Beyond writing code, I value clear documentation, team collaboration, and actively
+              improving my <strong>English and technical communication</strong> so I can contribute
+              effectively in engineering discussions, presentations, and real-world software teams.
+            </p>
 
-              {/* Stats */}
-              <motion.h4 className="about-highlights-title" variants={itemVariants}>
-                Academic &amp; Tech Highlights:
-              </motion.h4>
-
-              <motion.div className="highlights-grid" variants={itemVariants}>
-                {stats.map((s) => (
-                  <div key={s.label} className="highlight-item glass-card">
-                    <span className="highlight-num gradient-text">{s.num}</span>
-                    <span className="highlight-label">{s.label}</span>
+            <div className="about-roles-box">
+              <span className="about-roles-label">Opportunities I&apos;m Targeting</span>
+              <div className="about-roles-grid">
+                {targetRoles.map((role) => (
+                  <div key={role} className="about-role-item">
+                    <CheckCircle2 size={15} />
+                    <span>{role}</span>
                   </div>
                 ))}
-              </motion.div>
-            </div>
-
-            {/* Right: Cards */}
-            <div className="about-cards-area">
-              <motion.div className="info-luxury-card glass-card" variants={itemVariants}>
-                <div className="info-card-header">
-                  <BookOpen size={20} />
-                  <h4 className="info-card-title">Education</h4>
-                </div>
-                <div className="info-card-body">
-                  <div className="info-sub-item">
-                    <div className="info-sub-title">B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</div>
-                    <div className="info-sub-meta">VTU Affiliated University | 2024 – 2028</div>
-                    <div className="info-sub-desc">
-                      Specializing in Artificial Intelligence and Machine Learning alongside programming fundamentals, data structures, algorithms, and modern full-stack web development.
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div className="info-luxury-card glass-card" variants={itemVariants}>
-                <div className="info-card-header">
-                  <Target size={20} />
-                  <h4 className="info-card-title">Career Goals</h4>
-                </div>
-                <div className="info-card-body">
-                  <div className="info-sub-item">
-                    <div className="info-sub-title">Full-Stack Developer Internship</div>
-                    <div className="info-sub-desc">
-                      Seeking opportunities to apply technical skills in frontend/backend development, collaborating with industry engineering teams to build scalable platforms.
-                    </div>
-                  </div>
-                  <div className="info-sub-item">
-                    <div className="info-sub-title">AI-Powered Product Development</div>
-                    <div className="info-sub-desc">
-                      Building intelligent web applications that integrate ML models and LLM APIs — combining my web development skills with my AI/ML knowledge.
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
+
+          {/* Right Pillars */}
+          <div className="about-pillars">
+            {pillars.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  className="pillar-card surface-card surface-card-interactive"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                >
+                  <div className="pillar-icon">
+                    <Icon size={20} />
+                  </div>
+                  <div>
+                    <h3 className="pillar-title">{item.title}</h3>
+                    <p className="pillar-desc">{item.description}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+
+            <motion.div
+              className="pillar-card pillar-highlight surface-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.45, delay: 0.24 }}
+            >
+              <div className="pillar-icon">
+                <Sparkles size={20} />
+              </div>
+              <div>
+                <h3 className="pillar-title">Committed to Continuous Growth</h3>
+                <p className="pillar-desc">
+                  Consistent practice in algorithmic problem solving, full-stack project builds,
+                  and professional communication skills for campus and off-campus engineering roles.
+                </p>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

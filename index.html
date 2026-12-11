@@ -4,29 +4,67 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rohit Dangi | Full-Stack Developer & AI/ML Enthusiast</title>
-    <meta name="description" content="Portfolio of Rohit Dangi — B.Tech CSE (AI & ML) student, Full-Stack Web Developer, and AI & Machine Learning Enthusiast. Building modern, responsive, high-performance web applications." />
-    <meta name="keywords" content="Rohit Dangi, Full Stack Developer, React Developer, AI ML Student, Web Developer Portfolio, JavaScript Developer" />
+    <title>Rohit Dangi | Software &amp; Full-Stack Developer (Java, DSA, React)</title>
+    <meta
+      name="description"
+      content="Portfolio of Rohit Dangi — B.Tech CSE (AI & ML) student focused on Java, Data Structures & Algorithms (DSA), Software Development, and modern Full-Stack Web Development."
+    />
+    <meta
+      name="keywords"
+      content="Rohit Dangi, Software Developer, Java Developer, DSA, Full-Stack Developer, React Developer, Web Developer Portfolio, B.Tech CSE AI ML"
+    />
     <meta name="author" content="Rohit Dangi" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rohit Dangi | Full-Stack Developer & AI/ML Enthusiast" />
-    <meta property="og:description" content="B.Tech CSE (AI & ML) student, Full-Stack Web Developer. Building modern, responsive web apps." />
+    <meta property="og:title" content="Rohit Dangi | Software & Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE (AI & ML) student building modern web applications with strong foundations in Java, DSA, React, and Node.js."
+    />
     <meta property="og:image" content="/assets/profile.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rohit Dangi | Full-Stack Developer" />
-    <meta name="twitter:description" content="B.Tech CSE (AI & ML) student and Full-Stack Web Developer." />
+    <meta name="twitter:title" content="Rohit Dangi | Software & Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="B.Tech CSE (AI & ML) student focused on Java, DSA, Full-Stack Web Development, and AI/ML."
+    />
 
-    <!-- Google Fonts: Cinzel, Outfit, Inter, Fira Code -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Fira+Code:wght@300;400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Zero-flash Theme Initialization -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+          var root = document.documentElement;
+          root.classList.add('no-theme-transition');
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+          root.style.backgroundColor = theme === 'dark' ? '#09090b' : '#fafafa';
+          window.addEventListener('DOMContentLoaded', function () {
+            requestAnimationFrame(function () {
+              root.classList.remove('no-theme-transition');
+            });
+          });
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body style="background-color:#000;margin:0;">
-    <div id="root" style="background-color:#000;min-height:100vh;"></div>
+  <body>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

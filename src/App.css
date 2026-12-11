@@ -1,5 +1,12 @@
-/* App-specific overrides */
-#root {
-  background-color: #000000;
+/* App shell layout */
+.app-shell {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.app-main {
+  flex: 1;
 }

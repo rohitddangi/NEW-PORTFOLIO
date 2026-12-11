@@ -1,96 +1,77 @@
-import React, { useEffect } from 'react';
-import Background from './components/Background';
+import { useEffect } from 'react';
+import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
+import Education from './components/Education';
 import GitHubStats from './components/GitHubStats';
-import Certifications from './components/Certifications';
-import Achievements from './components/Achievements';
-import Testimonials from './components/Testimonials';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Services from './components/Services';
-import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import BackToTop from './components/BackToTop';
-
-import Lenis from 'lenis';
 import './App.css';
 
 export default function App() {
   useEffect(() => {
-    // Lenis smooth scroll — tuned for cinematic responsiveness
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     const lenis = new Lenis({
-      duration: 0.9,
-      easing: (t) => 1 - Math.pow(1 - t, 4),
+      duration: 0.85,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
-      wheelMultiplier: 1.2,
-      touchMultiplier: 2,
+      wheelMultiplier: 1.05,
     });
 
     let rafId;
-    const tick = (time) => {
+    const raf = (time) => {
       lenis.raf(time);
-      rafId = requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(raf);
     };
-    rafId = requestAnimationFrame(tick);
-
-    // Scroll reveal with IntersectionObserver
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealEls.forEach((el) => observer.observe(el));
+    rafId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
-      revealEls.forEach((el) => observer.unobserve(el));
     };
   }, []);
 
   return (
-    <>
-      {/* Utilities */}
-      <CustomCursor />
-      <BackToTop />
+    <div className="app-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
 
-      {/* Particle Background */}
-      <Background />
-
-      {/* Sticky Header */}
+      <ScrollProgress />
       <Navbar />
 
-      {/* Main Content */}
-      <main className="container" style={{ position: 'relative', zIndex: 5 }}>
+      <main id="main-content" className="app-main">
         <Hero />
+        <hr className="section-divider" />
         <About />
+        <hr className="section-divider" />
         <Skills />
+        <hr className="section-divider" />
         <Projects />
-        <Services />
+        <hr className="section-divider" />
         <Experience />
+        <hr className="section-divider" />
+        <Education />
+        <hr className="section-divider" />
         <GitHubStats />
-        <Certifications />
-        <Achievements />
-        <Testimonials />
+        <hr className="section-divider" />
         <Resume />
+        <hr className="section-divider" />
+        <hr className="section-divider" />
         <Contact />
       </main>
 
-      {/* Footer */}
       <Footer />
-    </>
+      <BackToTop />
+    </div>
   );
 }

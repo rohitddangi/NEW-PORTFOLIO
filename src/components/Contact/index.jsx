@@ -1,35 +1,32 @@
-import React, { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, MapPin, Send, CheckCircle, Copy, Check } from 'lucide-react';
 import { Github, Linkedin } from '../SocialIcons';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import './Contact.css';
-
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle');
+  const [copied, setCopied] = useState(false);
 
   const validate = () => {
     const tempErrors = {};
-    if (!formData.name.trim()) tempErrors.name = 'Name is required.';
-    
-    // Simple email regex
+    if (!formData.name.trim()) tempErrors.name = 'Please enter your name.';
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
-      tempErrors.email = 'Email is required.';
+      tempErrors.email = 'Please enter your email address.';
     } else if (!emailRegex.test(formData.email)) {
       tempErrors.email = 'Please enter a valid email address.';
     }
-
-    if (!formData.subject.trim()) tempErrors.subject = 'Subject is required.';
-    if (!formData.message.trim()) tempErrors.message = 'Message is required.';
+    if (!formData.subject.trim()) tempErrors.subject = 'Please add a subject.';
+    if (!formData.message.trim()) tempErrors.message = 'Please enter your message.';
 
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
@@ -38,9 +35,18 @@ export default function Contact() {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear validation error when typing
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('rohitdangi0829@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API fallback ignored cleanly
     }
   };
 
@@ -49,41 +55,35 @@ export default function Contact() {
     if (!validate()) return;
 
     setStatus('sending');
-
     try {
-      const response = await fetch("https://formsubmit.co/ajax/rohitdangi0829@gmail.com", {
-        method: "POST",
+      const response = await fetch('https://formsubmit.co/ajax/rohitdangi0829@gmail.com', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          _subject: `New Portfolio Message: ${formData.subject}`,
-          _captcha: "false"
+          _subject: `Portfolio Inquiry: ${formData.subject}`,
+          _captcha: 'false',
         }),
       });
 
       const data = await response.json();
-
-      if (response.ok && data.success === "true") {
+      if (response.ok && (data.success === 'true' || data.success === true)) {
         setStatus('success');
-        
-        // Delighting the recruiter with high-end micro-interactions
         confetti({
-          particleCount: 120,
-          spread: 80,
-          origin: { y: 0.6 }
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.65 },
         });
       } else {
-        console.error("FormSubmit submission failed:", data);
         setStatus('error');
       }
-    } catch (err) {
-      console.error("Error submitting contact form:", err);
+    } catch {
       setStatus('error');
     }
   };
@@ -95,177 +95,201 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="reveal">
+    <section id="contact" className="portfolio-section">
       <div className="container">
-        <div className="section-glass-wrap">
-          <div className="section-header">
-            <span className="section-subtitle">09 . Contact</span>
-            <h2 className="section-title">Get In Touch</h2>
-            <p className="section-description">
-              Have a project in mind, an internship opening, or just want to connect? Send a message and let's work together.
-            </p>
-          </div>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="section-eyebrow">08 / Contact</span>
+          <h2 className="section-title">Let&apos;s connect about opportunities.</h2>
+          <p className="section-description">
+            Available for Software Development Internships, Web Development roles, Java Developer
+            positions, and collaborative projects. Reach out directly or send a quick message.
+          </p>
+        </motion.div>
 
-          <motion.div
-            className="contact-grid"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* Left Column: Direct Links Panel */}
-            <div className="contact-info-panel">
-              <h3 className="contact-info-title">Let's connect</h3>
-              <p className="contact-info-desc">
-                If you prefer traditional channels, feel free to use the contact details listed below or connect with me via social handles.
-              </p>
-
-              <div className="contact-methods-list">
-                <a href="mailto:rohitdangi0829@gmail.com" className="contact-method-item glass-card">
-                  <div className="contact-method-icon">
-                    <Mail size={18} />
-                  </div>
-                  <div className="contact-method-details">
-                    <span className="contact-method-label">Email</span>
-                    <span className="contact-method-value">rohitdangi0829@gmail.com</span>
-                  </div>
-                </a>
-
-                <a href="https://www.linkedin.com/in/rohit-dangi-b1806b33a/" target="_blank" rel="noreferrer" className="contact-method-item glass-card">
-                  <div className="contact-method-icon">
-                    <Linkedin size={18} />
-                  </div>
-                  <div className="contact-method-details">
-                    <span className="contact-method-label">LinkedIn</span>
-                    <span className="contact-method-value">linkedin.com/in/rohit-dangi-b1806b33a/</span>
-                  </div>
-                </a>
-
-                <a href="https://github.com/rohitddangi" target="_blank" rel="noreferrer" className="contact-method-item glass-card">
-                  <div className="contact-method-icon">
-                    <Github size={18} />
-                  </div>
-                  <div className="contact-method-details">
-                    <span className="contact-method-label">GitHub</span>
-                    <span className="contact-method-value">github.com/rohitddangi</span>
-                  </div>
-                </a>
-
-                <div className="contact-method-item glass-card">
-                  <div className="contact-method-icon">
-                    <MapPin size={18} />
-                  </div>
-                  <div className="contact-method-details">
-                    <span className="contact-method-label">Location</span>
-                    <span className="contact-method-value">Bhopal, Madhya Pradesh, India</span>
-                  </div>
+        <div className="contact-layout">
+          {/* Left: Direct Channels */}
+          <div className="contact-channels">
+            <div className="contact-card surface-card">
+              <div className="contact-item-head">
+                <div className="contact-icon-wrap">
+                  <Mail size={18} />
                 </div>
+                <div>
+                  <span className="contact-label">Email</span>
+                  <a href="mailto:rohitdangi0829@gmail.com" className="contact-value">
+                    rohitdangi0829@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  className="copy-email-btn"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                >
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
               </div>
             </div>
 
-            {/* Right Column: Contact Form */}
-            <div className="contact-form-container glass-card">
-              {status === 'success' ? (
-                <div className="contact-success-card">
-                  <div className="success-icon-wrapper">
-                    <CheckCircle size={32} />
-                  </div>
-                  <h3 className="success-title">Message Transmitted!</h3>
-                  <p className="success-desc">
-                    Thank you for reaching out, your message has been received. I will respond to your query within 24 hours.
-                  </p>
-                  <button className="btn btn-secondary" onClick={handleReset}>
-                    <span>Send Another Message</span>
-                  </button>
+            <a
+              href="https://www.linkedin.com/in/rohit-dangi-b1806b33a/"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-card surface-card surface-card-interactive"
+            >
+              <div className="contact-item-head">
+                <div className="contact-icon-wrap">
+                  <Linkedin size={18} />
                 </div>
-              ) : (
-                <form className="contact-form" onSubmit={handleSubmit} noValidate>
-                  {/* Name */}
-                  <div className="form-group">
+                <div>
+                  <span className="contact-label">LinkedIn</span>
+                  <span className="contact-value">linkedin.com/in/rohit-dangi-b1806b33a</span>
+                </div>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/rohitddangi"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-card surface-card surface-card-interactive"
+            >
+              <div className="contact-item-head">
+                <div className="contact-icon-wrap">
+                  <Github size={18} />
+                </div>
+                <div>
+                  <span className="contact-label">GitHub</span>
+                  <span className="contact-value">github.com/rohitddangi</span>
+                </div>
+              </div>
+            </a>
+
+            <div className="contact-card surface-card">
+              <div className="contact-item-head">
+                <div className="contact-icon-wrap">
+                  <MapPin size={18} />
+                </div>
+                <div>
+                  <span className="contact-label">Location</span>
+                  <span className="contact-value">Bhopal, Madhya Pradesh, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Contact Form */}
+          <div className="contact-form-panel surface-card">
+            {status === 'success' ? (
+              <div className="contact-success">
+                <div className="success-badge">
+                  <CheckCircle size={28} />
+                </div>
+                <h3>Message Sent</h3>
+                <p>
+                  Thank you for reaching out. Your message has been delivered and I&apos;ll get back
+                  to you as soon as possible.
+                </p>
+                <button type="button" className="btn btn-secondary" onClick={handleReset}>
+                  Send Another Message
+                </button>
+              </div>
+            ) : (
+              <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-row-2">
+                  <div className="field-group">
+                    <label htmlFor="contact-name" className="field-label">
+                      Your Name
+                    </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
-                      id="contact-name"
-                      placeholder=" "
-                      className="form-input"
+                      placeholder="Recruiter or Hiring Manager"
                       value={formData.name}
                       onChange={handleInputChange}
-                      style={errors.name ? { borderColor: 'var(--accent-rose)' } : {}}
+                      className={`field-input ${errors.name ? 'has-error' : ''}`}
                     />
-                    <label htmlFor="contact-name" className="form-label">Your Name</label>
-                    {errors.name && <span style={{ fontSize: '0.8rem', color: 'var(--accent-rose)', marginTop: '0.25rem', display: 'block' }}>{errors.name}</span>}
+                    {errors.name && <span className="field-error">{errors.name}</span>}
                   </div>
 
-                  {/* Email */}
-                  <div className="form-group">
+                  <div className="field-group">
+                    <label htmlFor="contact-email" className="field-label">
+                      Email Address
+                    </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
-                      id="contact-email"
-                      placeholder=" "
-                      className="form-input"
+                      placeholder="you@company.com"
                       value={formData.email}
                       onChange={handleInputChange}
-                      style={errors.email ? { borderColor: 'var(--accent-rose)' } : {}}
+                      className={`field-input ${errors.email ? 'has-error' : ''}`}
                     />
-                    <label htmlFor="contact-email" className="form-label">Email Address</label>
-                    {errors.email && <span style={{ fontSize: '0.8rem', color: 'var(--accent-rose)', marginTop: '0.25rem', display: 'block' }}>{errors.email}</span>}
+                    {errors.email && <span className="field-error">{errors.email}</span>}
                   </div>
+                </div>
 
-                  {/* Subject */}
-                  <div className="form-group">
-                    <input
-                      type="text"
-                      name="subject"
-                      id="contact-subject"
-                      placeholder=" "
-                      className="form-input"
-                      value={formData.subject}
-                      onChange={handleInputChange}
-                      style={errors.subject ? { borderColor: 'var(--accent-rose)' } : {}}
-                    />
-                    <label htmlFor="contact-subject" className="form-label">Subject</label>
-                    {errors.subject && <span style={{ fontSize: '0.8rem', color: 'var(--accent-rose)', marginTop: '0.25rem', display: 'block' }}>{errors.subject}</span>}
-                  </div>
+                <div className="field-group">
+                  <label htmlFor="contact-subject" className="field-label">
+                    Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    name="subject"
+                    placeholder="Internship / Role / Project Inquiry"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    className={`field-input ${errors.subject ? 'has-error' : ''}`}
+                  />
+                  {errors.subject && <span className="field-error">{errors.subject}</span>}
+                </div>
 
-                  {/* Message */}
-                  <div className="form-group">
-                    <textarea
-                      name="message"
-                      id="contact-message"
-                      placeholder=" "
-                      className="form-textarea"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      style={errors.message ? { borderColor: 'var(--accent-rose)' } : {}}
-                    />
-                    <label htmlFor="contact-message" className="form-label">Message Details...</label>
-                    {errors.message && <span style={{ fontSize: '0.8rem', color: 'var(--accent-rose)', marginTop: '0.25rem', display: 'block' }}>{errors.message}</span>}
-                  </div>
+                <div className="field-group">
+                  <label htmlFor="contact-message" className="field-label">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    placeholder="Share details about the role, team, or project..."
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    className={`field-textarea ${errors.message ? 'has-error' : ''}`}
+                  />
+                  {errors.message && <span className="field-error">{errors.message}</span>}
+                </div>
 
-                  {status === 'error' && (
-                    <div className="form-error-message" style={{ color: 'var(--accent-rose)', fontSize: '0.9rem', textAlign: 'center', marginTop: '-0.5rem' }}>
-                      Failed to send message. Please check your connection or access key.
-                    </div>
-                  )}
- 
-                  {/* Submit button */}
-                  <button
-                    type="submit"
-                    className="btn btn-primary"
-                    style={{ width: '100%', justifyContent: 'center' }}
-                    disabled={status === 'sending'}
-                  >
-                    <Send size={16} />
-                    <span>{status === 'sending' ? 'Transmitting Message...' : (status === 'error' ? 'Retry Sending' : 'Send Message')}</span>
-                  </button>
-                </form>
-              )}
-            </div>
-          </motion.div>
+                {status === 'error' && (
+                  <p className="form-error-banner">
+                    Unable to send right now. Please try emailing directly at{' '}
+                    <a href="mailto:rohitdangi0829@gmail.com">rohitdangi0829@gmail.com</a>.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: '100%' }}
+                  disabled={status === 'sending'}
+                >
+                  <Send size={16} />
+                  <span>{status === 'sending' ? 'Sending Message...' : 'Send Message'}</span>
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

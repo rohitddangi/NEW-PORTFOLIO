@@ -1,106 +1,117 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, ArrowRight, CheckCircle2, X, Layers } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ExternalLink, ArrowUpRight, CheckCircle2, X, FileText } from 'lucide-react';
 import { Github } from '../SocialIcons';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Projects.css';
 
-const filters = ['All', 'Featured', 'Real-World', 'Personal'];
+const filters = ['All', 'Full-Stack & AI', 'Web Apps', 'Frontend'];
 
 const projectsData = [
   {
     id: 1,
-    title: 'Nexus Calculator',
-    category: 'Featured',
-    type: 'Futuristic Computing Console',
-    image: '/assets/project_nexus.png',
-    description: 'An immersive, web-based computing console featuring a futuristic UI, dual layout modes, and audio feedback.',
-    problem: 'Standard calculator applications often look plain and lack dynamic, engaging visual or haptic feedback for keystroke confirmation.',
-    solution: 'Developed a high-fidelity web calculator application with interactive neon glowing animations, ambient orb backgrounds, and audio-synthesis response loops.',
+    title: 'AI Career Assistant',
+    category: 'Full-Stack & AI',
+    badge: 'Featured • Full-Stack & AI',
+    image: '/assets/project_ai_career.png',
+    description:
+      'An AI-powered career guidance platform that analyzes resumes, suggests job matches, generates tailored cover letters, and outlines personalized career roadmaps.',
+    problem:
+      'Job seekers often lack personalized, structured feedback when tailoring resumes and planning skill transitions for target engineering roles.',
+    solution:
+      'Built a full-stack AI career assistant integrating LLM APIs for resume scoring, skill-gap analysis, and interactive multi-turn career guidance.',
     features: [
-      'Dual layout configurations (Simple and Scientific computing modes)',
-      'Synthesized audio feedback triggers for key presses and operation successes',
-      'Calculation history sidebar with instant retrieval and clear actions',
-      'Ambient floating background orbs and sleek toggleable dark/light themes',
+      'AI-powered resume analysis with actionable feedback and scoring',
+      'Personalized job matching based on user skills and career goals',
+      'Automated cover letter generation tailored to specific job descriptions',
+      'Career roadmap visualization with milestone tracking',
     ],
-    challenges: 'Managing double brackets, factorials, and complex float expressions dynamically in scientific mode without runtime syntax parser crashes.',
-    howSolved: 'Constructed an expression sanitizer and evaluation pipeline using safe math parsing wrappers and regex token validation.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Web Audio API'],
-    demoUrl: 'https://nexussci.netlify.app',
-    githubUrl: 'https://github.com/rohitddangi/nexus-calculator',
+    challenges:
+      'Maintaining conversational context across multi-turn AI interactions while keeping response latency responsive for users.',
+    howSolved:
+      'Implemented structured prompt chaining and conversation context windowing with streaming API responses for fast perceived feedback.',
+    tech: ['React.js', 'Python', 'Node.js', 'LLM APIs', 'Tailwind CSS'],
+    demoUrl: '#',
+    githubUrl: 'https://github.com/rohitddangi',
   },
   {
     id: 2,
     title: 'Weather Hub',
-    category: 'Real-World',
-    type: 'Personalized Weather Dashboard',
+    category: 'Web Apps',
+    badge: 'Live • Real-World App',
     image: '/assets/project_weather.png',
-    description: 'A comprehensive weather dashboard integrated with Leaflet maps, customized packing checklists, and a dynamic AI Weather Assistant chatbot.',
-    problem: 'Most weather interfaces provide dry charts without giving users contextual recommendations based on the actual weather state.',
-    solution: 'Built a responsive React weather dashboard that suggests outdoor activities and generates packing checklists dynamically based on UV, temperature, and Air Quality index ratings.',
+    description:
+      'A personalized weather dashboard featuring interactive Leaflet maps, dynamic packing checklists based on UV and AQI, and an integrated Weather Assistant chat drawer.',
+    problem:
+      'Most weather dashboards display raw forecasts without helping users translate UV, temperature, and air quality data into practical daily decisions.',
+    solution:
+      'Created a responsive React weather dashboard that suggests outdoor activities and generates dynamic packing checklists based on real-time weather conditions.',
     features: [
-      'Personalized user welcome gateway with custom name prompts',
-      'Real-time autocomplete search with favorite city quick-access cards',
-      'Interactive Leaflet weather maps with active temperature overlay sheets',
-      'AI Weather Assistant chat drawer pre-seeded with current-city contextual queries',
+      'Real-time city autocomplete search with favorite quick-access cards',
+      'Interactive Leaflet weather maps with temperature overlay layers',
+      'Dynamic packing checklist adapting to UV index, temperature, and AQI',
+      'Contextual Weather Assistant chat drawer pre-seeded for the active city',
     ],
-    challenges: 'Maintaining synchronized global state across the settings panel, dynamic packing checkboxes, and the chatbot inputs.',
-    howSolved: 'Implemented a centralized state context in React to coordinate UI layers and lazy-load Leaflet map instances to prevent rendering bottlenecks.',
+    challenges:
+      'Keeping shared state synchronized across user preferences, dynamic packing checkboxes, map overlays, and assistant context.',
+    howSolved:
+      'Used centralized React context for UI state coordination and lazy-loaded Leaflet map instances to maintain smooth rendering performance.',
     tech: ['React.js', 'Tailwind CSS', 'Leaflet.js', 'Weather API'],
     demoUrl: 'https://weatherhbb.netlify.app/',
     githubUrl: 'https://github.com/rohitddangi/weather-hub',
   },
   {
     id: 3,
-    title: 'AI Career Assistant',
-    category: 'Featured',
-    type: 'AI-Powered Career Platform',
-    image: '/assets/project_ai_career.png',
-    description: 'An intelligent career guidance platform that analyzes resumes, suggests job matches, generates cover letters, and provides personalized career roadmaps using AI.',
-    problem: 'Job seekers lack personalized, AI-driven guidance for tailoring applications and navigating career transitions effectively.',
-    solution: 'Built a full-stack AI career assistant integrating LLM APIs for resume analysis, skill gap detection, and personalized job recommendations with a real-time chat interface.',
+    title: 'Nexus Calculator',
+    category: 'Web Apps',
+    badge: 'Live • Interactive UI',
+    image: '/assets/project_nexus.png',
+    description:
+      'An interactive web-based computing console with Simple and Scientific modes, calculation history sidebar, keyboard support, and Web Audio API feedback.',
+    problem:
+      'Standard web calculators often feel plain and lack reliable scientific expression parsing alongside responsive visual and audio confirmation.',
+    solution:
+      'Built a dual-mode scientific calculator with safe expression sanitization, calculation history retrieval, and synthesized Web Audio feedback.',
     features: [
-      'AI-powered resume analysis with instant feedback and scoring',
-      'Personalized job matching based on skills and career goals',
-      'Automated cover letter generation tailored to specific roles',
-      'Career roadmap visualization with milestone tracking',
+      'Dual layout configurations supporting Simple and Scientific modes',
+      'Synthesized Web Audio feedback for keystrokes and evaluations',
+      'Calculation history sidebar with one-click recall and clear actions',
+      'Toggleable dark and light themes with responsive mobile layout',
     ],
-    challenges: 'Maintaining context across multi-turn AI conversations while keeping response latency under 2 seconds for smooth UX.',
-    howSolved: 'Implemented conversation context windowing with LangChain-style prompt chaining and streaming API responses for perceived instant feedback.',
-    tech: ['React.js', 'Python', 'LLM APIs', 'Node.js', 'Tailwind CSS'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/rohitddangi',
+    challenges:
+      'Handling nested parentheses, factorials, and complex floating-point expressions in scientific mode without parser errors.',
+    howSolved:
+      'Built an expression sanitizer and validation pipeline using regex token checks and safe math evaluation wrappers.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Web Audio API'],
+    demoUrl: 'https://nexussci.netlify.app',
+    githubUrl: 'https://github.com/rohitddangi/nexus-calculator',
   },
   {
     id: 4,
-    title: 'Personal Portfolio',
-    category: 'Personal',
-    type: 'Premium Developer Portfolio',
+    title: 'Developer Portfolio',
+    category: 'Frontend',
+    badge: 'Frontend Architecture',
     image: '/assets/project_portfolio.png',
-    description: 'This very portfolio — a luxury Black & Gold themed personal portfolio with particle animations, glassmorphism design, Framer Motion animations, and instant load performance.',
-    problem: 'Generic portfolio templates fail to reflect a developer\'s personal brand or technical depth, blending into a sea of identical resume websites.',
-    solution: 'Designed and built a fully custom portfolio from scratch using React + Vite with a bespoke Black & Gold design system, animated particle canvas background, and premium micro-interactions.',
+    description:
+      'A modern, responsive developer portfolio built with React, Vite, and Framer Motion—featuring zero-flash Light/Dark theming, interactive case studies, and recruiter-first UX.',
+    problem:
+      'Generic portfolio templates rarely highlight a student developer’s problem-solving focus, verified credentials, and engineering case studies clearly.',
+    solution:
+      'Architected a custom React + Vite portfolio with a cohesive design system, persistent Light/Dark mode toggle, accessible components, and A4 printable resume preview.',
     features: [
-      'Canvas-rendered animated gold particle background system',
-      'Framer Motion scroll-triggered entrance animations',
-      'Glassmorphism cards with animated gold borders',
-      'Custom cursor, scroll progress bar, and back-to-top button',
+      'Zero-flash Light & Dark theme system with localStorage and OS preference sync',
+      'Interactive project case study modal and verified certificate lightbox',
+      'Live GitHub profile integration and FormSubmit contact workflow',
+      'Responsive navigation and smooth section transitions across all devices',
     ],
-    challenges: 'Achieving 90+ Lighthouse performance score while running a 60fps canvas particle system and multiple CSS backdrop-filter blur effects simultaneously.',
-    howSolved: 'Sprite-cached pre-rendered dot textures, used will-change: transform on animated elements, and separated canvas from DOM layout to avoid composite layer conflicts.',
-    tech: ['React.js', 'Vite', 'Framer Motion', 'Tailwind CSS', 'CSS3'],
+    challenges:
+      'Balancing rich interactive components, modals, and theme switching while keeping bundle size lean and layout performance smooth.',
+    howSolved:
+      'Used CSS custom properties for instant theme switching, modular React components, and lightweight Framer Motion transitions.',
+    tech: ['React.js', 'Vite', 'Framer Motion', 'Tailwind CSS'],
     demoUrl: '#',
     githubUrl: 'https://github.com/rohitddangi',
   },
 ];
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 36 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 },
-  }),
-};``
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -126,112 +137,127 @@ export default function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="reveal">
+    <section id="projects" className="portfolio-section">
       <div className="container">
-        <div className="section-glass-wrap">
-          <div className="section-header">
-            <span className="section-subtitle">03 . Featured Work</span>
-            <h2 className="section-title">Case Studies & Projects</h2>
-            <p className="section-description">
-              A selection of web apps and personal projects designed to solve real-world problems. Click a card to read the full technical case study.
-            </p>
-          </div>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="section-eyebrow">03 / Featured Projects</span>
+          <h2 className="section-title">Built to solve practical problems.</h2>
+          <p className="section-description">
+            Selected full-stack, AI-assisted, and frontend applications. Open any project&apos;s
+            case study to review the engineering problem, solution, and architecture.
+          </p>
+        </motion.div>
 
-          {/* Filters */}
-          <div className="skills-filter">
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
-                onClick={() => setActiveFilter(filter)}
+        {/* Filter Bar */}
+        <div className="filter-bar" role="tablist" aria-label="Filter projects">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === filter}
+              className={`filter-pill ${activeFilter === filter ? 'active' : ''}`}
+              onClick={() => setActiveFilter(filter)}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        {/* Projects Grid */}
+        <div className="projects-grid">
+          {filteredProjects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              className="project-card surface-card surface-card-interactive"
+              initial={{ rotateY: -90, opacity: 0 }}
+              whileInView={{ rotateY: 0, opacity: 1 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              style={{ transformOrigin: 'right center' }}
+            >
+              <div
+                className="project-media"
+                onClick={() => setSelectedProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                aria-label={`Open case study for ${project.title}`}
               >
-                {filter}
-              </button>
-            ))}
-          </div>
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  className="project-img"
+                  loading="lazy"
+                />
+                <span className="project-media-badge">{project.badge}</span>
+              </div>
 
-          {/* Projects Grid */}
-          <motion.div
-            className="projects-grid"
-            layout
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, i) => (
-                <motion.div
-                  key={project.id}
-                  className="project-card glass-card"
-                  custom={i}
-                  variants={cardVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-                  whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                  onClick={() => {
-                    if (project.title === 'Personal Portfolio') {
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                      setSelectedProject(project);
-                    }
-                  }}
-                  layout
-                >
-                  <div className="project-img-container">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="project-img"
-                      loading="lazy"
-                    />
-                    <div className="project-img-overlay">
-                      <Layers size={24} />
-                      <span>View Case Study</span>
-                    </div>
+              <div className="project-body">
+                <div className="project-heading-row">
+                  <h3 className="project-title">{project.title}</h3>
+                </div>
+
+                <p className="project-desc">{project.description}</p>
+
+                <div className="project-tech-list">
+                  {project.tech.map((t) => (
+                    <span key={t} className="tag-pill">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary project-case-btn"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    <FileText size={15} />
+                    <span>Case Study</span>
+                  </button>
+
+                  <div className="project-external-links">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="icon-link-btn"
+                      aria-label={`${project.title} GitHub Repository`}
+                      title="GitHub Repository"
+                    >
+                      <Github size={17} />
+                    </a>
+
+                    {project.demoUrl !== '#' && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-primary project-demo-btn"
+                        aria-label={`${project.title} Live Demo`}
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={15} />
+                      </a>
+                    )}
                   </div>
-                  <div className="project-card-content">
-                    <span className="project-tag">{project.category} Project</span>
-                    <h3 className="project-title">{project.title}</h3>
-                    <p className="project-desc">{project.description}</p>
-                    <div className="project-tech-tags">
-                      {project.tech.slice(0, 4).map((t) => (
-                        <span key={t} className="tech-tag">{t}</span>
-                      ))}
-                      {project.tech.length > 4 && (
-                        <span className="tech-tag">+{project.tech.length - 4} more</span>
-                      )}
-                    </div>
-                    <div className="project-card-footer">
-                      <button className="case-study-btn">
-                        <span>View Case Study</span>
-                        <ArrowRight size={16} />
-                      </button>
-                      <div className="project-links" onClick={(e) => e.stopPropagation()}>
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="proj-link"
-                          aria-label={`${project.title} GitHub`}
-                        >
-                          <Github size={18} />
-                        </a>
-                        {project.demoUrl !== '#' && (
-                          <a
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="proj-link"
-                            aria-label={`${project.title} Live Demo`}
-                          >
-                            <ExternalLink size={18} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
 
@@ -239,56 +265,63 @@ export default function Projects() {
       <AnimatePresence>
         {selectedProject && (
           <motion.div
-            className="modal-overlay"
+            className="modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             onClick={() => setSelectedProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
           >
             <motion.div
-              className="modal-content"
-              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              className="modal-panel surface-card"
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.97 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                className="modal-close-btn"
+                type="button"
+                className="modal-close"
                 onClick={() => setSelectedProject(null)}
-                aria-label="Close modal"
+                aria-label="Close case study"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="modal-hero-img"
-              />
+              <div className="modal-cover">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="modal-cover-img"
+                />
+              </div>
 
-              <div className="modal-body">
-                <div className="modal-header">
-                  <span className="modal-tag">{selectedProject.type}</span>
-                  <h3 className="modal-title">{selectedProject.title}</h3>
+              <div className="modal-content-body">
+                <span className="tag-pill tag-pill-accent">{selectedProject.badge}</span>
+                <h3 id="project-modal-title" className="modal-title">
+                  {selectedProject.title}
+                </h3>
+
+                <div className="modal-grid">
+                  <div className="modal-block">
+                    <h4 className="modal-label">Problem</h4>
+                    <p className="modal-text">{selectedProject.problem}</p>
+                  </div>
+                  <div className="modal-block">
+                    <h4 className="modal-label">Solution</h4>
+                    <p className="modal-text">{selectedProject.solution}</p>
+                  </div>
                 </div>
 
-                <div className="modal-section">
-                  <h4 className="modal-section-title">The Problem</h4>
-                  <p className="modal-text">{selectedProject.problem}</p>
-                </div>
-
-                <div className="modal-section">
-                  <h4 className="modal-section-title">The Solution</h4>
-                  <p className="modal-text">{selectedProject.solution}</p>
-                </div>
-
-                <div className="modal-section">
-                  <h4 className="modal-section-title">Key Features</h4>
-                  <ul className="modal-list">
-                    {selectedProject.features.map((feat, idx) => (
-                      <li key={idx} className="modal-list-item">
+                <div className="modal-block">
+                  <h4 className="modal-label">Key Features</h4>
+                  <ul className="modal-feature-list">
+                    {selectedProject.features.map((feat) => (
+                      <li key={feat} className="modal-feature-item">
                         <CheckCircle2 size={16} />
                         <span>{feat}</span>
                       </li>
@@ -296,26 +329,26 @@ export default function Projects() {
                   </ul>
                 </div>
 
-                <div className="modal-section">
-                  <h4 className="modal-section-title">Engineering Challenge</h4>
-                  <p className="modal-text" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
-                    {selectedProject.challenges}
-                  </p>
-                  <p className="modal-text" style={{ marginTop: '0.5rem' }}>
+                <div className="modal-block modal-challenge-box">
+                  <h4 className="modal-label">Engineering Challenge &amp; Resolution</h4>
+                  <p className="modal-text strong-line">{selectedProject.challenges}</p>
+                  <p className="modal-text" style={{ marginTop: '0.45rem' }}>
                     {selectedProject.howSolved}
                   </p>
                 </div>
 
-                <div className="modal-section">
-                  <h4 className="modal-section-title">Technologies Used</h4>
-                  <div className="project-tech-tags" style={{ marginTop: '0.5rem' }}>
+                <div className="modal-block">
+                  <h4 className="modal-label">Technologies</h4>
+                  <div className="project-tech-list">
                     {selectedProject.tech.map((t) => (
-                      <span key={t} className="tech-tag">{t}</span>
+                      <span key={t} className="tag-pill">
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="modal-action-bar">
+                <div className="modal-footer-actions">
                   {selectedProject.demoUrl !== '#' && (
                     <a
                       href={selectedProject.demoUrl}

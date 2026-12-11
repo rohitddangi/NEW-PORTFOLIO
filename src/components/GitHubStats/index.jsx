@@ -1,227 +1,267 @@
-import React, { useState, useEffect } from 'react';
-import { Star, GitFork, Users, BookOpen, Flame } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { BookOpen, Star, Users, GitFork, ExternalLink, Search, RotateCcw } from 'lucide-react';
 import { Github } from '../SocialIcons';
+import { motion } from 'framer-motion';
 import './GitHubStats.css';
 
-export default function GitHubStats() {
-  const [usernameInput, setUsernameInput] = useState('rohitddangi');
-  const [activeUsername, setActiveUsername] = useState('rohitddangi');
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+const DEFAULT_USERNAME = 'rohitddangi';
 
-  // High-fidelity fallback/mock data for when the API limit is hit or for offline preview
-  const defaultStats = {
-    name: 'Rohit',
-    login: 'rohitddangi',
-    avatar_url: 'https://avatars.githubusercontent.com/u/9919?v=4', // Github default fallback placeholder
-    bio: '2nd-Year B.Tech Student and Aspiring Full-Stack Developer',
-    public_repos: 32,
-    followers: 145,
-    stars: 84,
-    forks: 18,
-    streak: 24, // custom metric
-    totalCommits: 843 // custom metric
-  };
+const fallbackProfile = {
+  name: 'Rohit Dangi',
+  login: 'rohitddangi',
+  avatar_url: '/assets/profile.png',
+  bio: 'B.Tech CSE (AI & ML) student focused on Java, DSA, and Full-Stack Web Development.',
+  public_repos: 10,
+  followers: 0,
+  stars: 0,
+  forks: 0,
+  isFallback: true,
+};
+
+export default function GitHubStats() {
+  const [usernameInput, setUsernameInput] = useState(DEFAULT_USERNAME);
+  const [activeUsername, setActiveUsername] = useState(DEFAULT_USERNAME);
+  const [profile, setProfile] = useState(null);
+  const [topRepos, setTopRepos] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchGithubData = async () => {
+    let cancelled = false;
+
+    const fetchGithub = async () => {
       setLoading(true);
-      setError(null);
       try {
-        const userRes = await fetch(`https://api.github.com/users/${activeUsername}`);
-        if (!userRes.ok) {
-          throw new Error('User not found or API rate limit exceeded.');
-        }
-        const data = await userRes.json();
-        
-        // Fetch repositories to calculate total stars & forks
-        const reposRes = await fetch(`https://api.github.com/users/${activeUsername}/repos?per_page=100`);
-        let stars = defaultStats.stars;
-        let forks = defaultStats.forks;
-        
+        const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(activeUsername)}`);
+        if (!userRes.ok) throw new Error('GitHub user lookup unavailable');
+        const userData = await userRes.json();
+
+        const reposRes = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(activeUsername)}/repos?sort=updated&per_page=100`
+        );
+
+        let stars = 0;
+        let forks = 0;
+        let reposList = [];
+
         if (reposRes.ok) {
           const repos = await reposRes.json();
-          stars = repos.reduce((acc, curr) => acc + curr.stargazers_count, 0);
-          forks = repos.reduce((acc, curr) => acc + curr.forks_count, 0);
+          if (Array.isArray(repos)) {
+            stars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+            forks = repos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
+            reposList = repos
+              .filter((r) => !r.fork)
+              .slice(0, 4)
+              .map((r) => ({
+                id: r.id,
+                name: r.name,
+                description: r.description || 'Repository on GitHub',
+                language: r.language || 'Code',
+                stars: r.stargazers_count || 0,
+                url: r.html_url,
+              }));
+          }
         }
 
-        setProfile({
-          name: data.name || data.login,
-          login: data.login,
-          avatar_url: data.avatar_url,
-          bio: data.bio || 'Full stack software architect writing scalable web systems.',
-          public_repos: data.public_repos,
-          followers: data.followers,
-          stars: stars,
-          forks: forks,
-          streak: defaultStats.streak, // mock metric
-          totalCommits: defaultStats.totalCommits // mock metric
-        });
-      } catch (err) {
-        console.warn('GitHub Fetch Warning: ', err.message);
-        // Fail silently and use our premium default stats (recruiter-ready)
-        setProfile(defaultStats);
+        if (!cancelled) {
+          setProfile({
+            name: userData.name || userData.login,
+            login: userData.login,
+            avatar_url: userData.avatar_url,
+            bio:
+              userData.bio ||
+              'B.Tech CSE (AI & ML) student building web applications and practicing Java & DSA.',
+            public_repos: userData.public_repos ?? 0,
+            followers: userData.followers ?? 0,
+            stars,
+            forks,
+            isFallback: false,
+          });
+          setTopRepos(reposList);
+        }
+      } catch {
+        if (!cancelled) {
+          setProfile(fallbackProfile);
+          setTopRepos([]);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    fetchGithubData();
+    fetchGithub();
+    return () => {
+      cancelled = true;
+    };
   }, [activeUsername]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (usernameInput.trim()) {
-      setActiveUsername(usernameInput.trim());
-    }
+    const trimmed = usernameInput.trim();
+    if (trimmed) setActiveUsername(trimmed);
   };
 
-  // Generate 371 cells (53 weeks * 7 days) representing a contribution map
-  const generateContributionCells = () => {
-    const cells = [];
-    // Standard random seed so it remains stable on rerenders
-    const seedRandom = (str) => {
-      let hash = 0;
-      for (let i = 0; i < str.length; i++) {
-        hash = str.charCodeAt(i) + ((hash << 5) - hash);
-      }
-      return () => {
-        const x = Math.sin(hash++) * 10000;
-        return x - Math.floor(x);
-      };
-    };
-
-    const nextRand = seedRandom(activeUsername);
-
-    for (let i = 0; i < 371; i++) {
-      const randVal = nextRand();
-      let level = 0; // default empty
-      if (randVal > 0.85) level = 4; // high commits
-      else if (randVal > 0.7) level = 3;
-      else if (randVal > 0.55) level = 2;
-      else if (randVal > 0.3) level = 1; // low commits
-      
-      cells.push(level);
-    }
-    return cells;
+  const handleReset = () => {
+    setUsernameInput(DEFAULT_USERNAME);
+    setActiveUsername(DEFAULT_USERNAME);
   };
 
-  const contributionCells = generateContributionCells();
-  const currentProfile = profile || defaultStats;
+  const current = profile || fallbackProfile;
 
   return (
-    <section id="github" className="reveal">
+    <section id="github" className="portfolio-section">
       <div className="container">
-        <div className="section-glass-wrap">
-          <div className="section-header">
-            <span className="section-subtitle">05 . Github Integration</span>
-            <h2 className="section-title">Open Source Analytics</h2>
-            <p className="section-description">
-              Live integration with GitHub API. Recruiters can enter any GitHub username to inspect active repositories and statistics.
-            </p>
-          </div>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="section-eyebrow">06 / Open Source &amp; GitHub</span>
+          <h2 className="section-title">GitHub Activity</h2>
+          <p className="section-description">
+            Live integration with the GitHub API. Inspect my repositories or enter another GitHub
+            username to preview public profile metrics.
+          </p>
+        </motion.div>
 
-          {/* Username Input Loader */}
-          <form className="github-input-wrapper" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              className="github-input"
-              placeholder="Enter GitHub Username..."
-              value={usernameInput}
-              onChange={(e) => setUsernameInput(e.target.value)}
-            />
-            <button type="submit" className="btn btn-primary" style={{ padding: '0.6rem 1.4rem' }}>
-              <span>Load Profile</span>
+        <div className="github-shell surface-card">
+          <form className="github-search-bar" onSubmit={handleSubmit}>
+            <div className="github-input-box">
+              <Search size={16} />
+              <input
+                type="text"
+                value={usernameInput}
+                onChange={(e) => setUsernameInput(e.target.value)}
+                placeholder="GitHub username..."
+                aria-label="GitHub username"
+                className="github-input-field"
+              />
+            </div>
+            <button type="submit" className="btn btn-primary" style={{ padding: '0.58rem 1.15rem' }}>
+              Load Profile
             </button>
+            {activeUsername !== DEFAULT_USERNAME && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={handleReset}
+                style={{ padding: '0.58rem 0.9rem' }}
+                aria-label="Reset to Rohit Dangi GitHub"
+              >
+                <RotateCcw size={15} />
+              </button>
+            )}
           </form>
 
-          {/* Dashboard Frame */}
-          <div className="github-dashboard glass-card">
-            {loading ? (
-              <div style={{ textAlign: 'center', padding: '2rem', fontFamily: 'var(--font-mono)' }}>
-                <span>Loading GitHub Profile Data...</span>
-              </div>
-            ) : (
-              <>
-                {/* Profile Header */}
-                <div className="github-profile-header">
-                  <img 
-                    src={currentProfile.avatar_url} 
-                    alt={currentProfile.name} 
-                    className="github-avatar"
-                    onError={(e) => {
-                      e.target.src = defaultStats.avatar_url;
-                    }}
-                  />
-                  <div className="github-info-text">
-                    <h3 className="github-name">{currentProfile.name}</h3>
-                    <a 
-                      href={`https://github.com/${currentProfile.login}`} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="github-username"
+          {loading ? (
+            <div className="github-loading">Fetching GitHub profile data...</div>
+          ) : (
+            <div className="github-content">
+              <div className="github-profile-row">
+                <img
+                  src={current.avatar_url}
+                  alt={current.name}
+                  className="github-avatar"
+                  onError={(e) => {
+                    e.currentTarget.src = '/assets/profile.png';
+                  }}
+                />
+                <div className="github-profile-info">
+                  <div className="github-name-row">
+                    <h3 className="github-name">{current.name}</h3>
+                    <a
+                      href={`https://github.com/${current.login}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="github-handle"
                     >
-                      @{currentProfile.login}
+                      <Github size={14} />
+                      <span>@{current.login}</span>
+                      <ExternalLink size={12} />
                     </a>
-                    <p className="github-bio">{currentProfile.bio}</p>
                   </div>
+                  <p className="github-bio">{current.bio}</p>
+                  {current.isFallback && (
+                    <p className="github-fallback-note">
+                      Live GitHub API unavailable in this environment — visit{' '}
+                      <a
+                        href={`https://github.com/${DEFAULT_USERNAME}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        github.com/{DEFAULT_USERNAME}
+                      </a>{' '}
+                      directly for real-time activity.
+                    </p>
+                  )}
                 </div>
+              </div>
 
-                {/* Statistics Grid */}
-                <div className="github-stats-grid">
-                  <div className="github-stat-card glass-card">
-                    <BookOpen size={20} style={{ color: 'var(--accent-gold)' }} />
-                    <div className="github-stat-num">{currentProfile.public_repos}</div>
-                    <div className="github-stat-label">Repositories</div>
-                  </div>
-
-                  <div className="github-stat-card glass-card">
-                    <Star size={20} style={{ color: 'var(--accent-gold)' }} />
-                    <div className="github-stat-num">{currentProfile.stars}</div>
-                    <div className="github-stat-label">Total Stars</div>
-                  </div>
-
-                  <div className="github-stat-card glass-card">
-                    <Users size={20} style={{ color: 'var(--accent-gold)' }} />
-                    <div className="github-stat-num">{currentProfile.followers}</div>
-                    <div className="github-stat-label">Followers</div>
-                  </div>
-
-                  <div className="github-stat-card glass-card">
-                    <Flame size={20} style={{ color: 'var(--accent-gold)' }} />
-                    <div className="github-stat-num">{currentProfile.streak} Days</div>
-                    <div className="github-stat-label">Coding Streak</div>
-                  </div>
-                </div>
-
-                {/* Contribution Map */}
-                <div className="github-graph-section">
-                  <h4 className="github-graph-title">Annual Activity Matrix</h4>
-                  <div className="github-graph-scroll-container">
-                    <div className="github-graph-grid">
-                      {contributionCells.map((level, idx) => (
-                        <div 
-                          key={idx} 
-                          className={`graph-cell cell-level-${level}`} 
-                          title={`Day ${idx + 1}: ${level * 2} commits`}
-                        />
-                      ))}
+              {!current.isFallback && (
+                <div className="github-metrics-grid">
+                  <div className="github-metric-box">
+                    <BookOpen size={17} />
+                    <div>
+                      <span className="metric-val">{current.public_repos}</span>
+                      <span className="metric-lbl">Public Repos</span>
                     </div>
-                    <div className="graph-legend">
-                      <span>Less</span>
-                      <div className="graph-cell cell-level-0"></div>
-                      <div className="graph-cell cell-level-1"></div>
-                      <div className="graph-cell cell-level-2"></div>
-                      <div className="graph-cell cell-level-3"></div>
-                      <div className="graph-cell cell-level-4"></div>
-                      <span>More</span>
+                  </div>
+                  <div className="github-metric-box">
+                    <Star size={17} />
+                    <div>
+                      <span className="metric-val">{current.stars}</span>
+                      <span className="metric-lbl">Total Stars</span>
+                    </div>
+                  </div>
+                  <div className="github-metric-box">
+                    <GitFork size={17} />
+                    <div>
+                      <span className="metric-val">{current.forks}</span>
+                      <span className="metric-lbl">Total Forks</span>
+                    </div>
+                  </div>
+                  <div className="github-metric-box">
+                    <Users size={17} />
+                    <div>
+                      <span className="metric-val">{current.followers}</span>
+                      <span className="metric-lbl">Followers</span>
                     </div>
                   </div>
                 </div>
-              </>
-            )}
-          </div>
+              )}
+
+              {topRepos.length > 0 && (
+                <div className="github-repos-section">
+                  <h4 className="github-repos-heading">Recent Public Repositories</h4>
+                  <div className="github-repos-grid">
+                    {topRepos.map((repo) => (
+                      <a
+                        key={repo.id}
+                        href={repo.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="github-repo-card"
+                      >
+                        <div className="repo-top">
+                          <span className="repo-name">{repo.name}</span>
+                          <ExternalLink size={13} />
+                        </div>
+                        <p className="repo-desc">{repo.description}</p>
+                        <div className="repo-footer">
+                          <span className="tag-pill">{repo.language}</span>
+                          <span className="repo-stars">
+                            <Star size={12} />
+                            {repo.stars}
+                          </span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

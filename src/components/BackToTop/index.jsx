@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 300);
+    const onScroll = () => setVisible(window.scrollY > 360);
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -14,39 +15,41 @@ export default function BackToTop() {
 
   return (
     <button
+      type="button"
       onClick={scrollTop}
       aria-label="Back to top"
+      className="no-print"
       style={{
         position: 'fixed',
-        bottom: '2rem',
-        right: '2rem',
-        width: '48px',
-        height: '48px',
-        borderRadius: '50%',
-        background: 'linear-gradient(135deg, #f0d59e 0%, #c5a059 50%, #9e7d3b 100%)',
-        color: '#000',
-        border: 'none',
+        bottom: '1.5rem',
+        right: '1.5rem',
+        width: '44px',
+        height: '44px',
+        borderRadius: '12px',
+        background: 'var(--bg-surface)',
+        color: 'var(--text-primary)',
+        border: '1px solid var(--border-primary)',
         cursor: 'pointer',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 9000,
-        boxShadow: '0 0 20px rgba(223,186,115,0.4), 0 4px 15px rgba(0,0,0,0.3)',
-        transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.8)',
+        zIndex: 900,
+        boxShadow: 'var(--shadow-md)',
+        transform: visible ? 'translateY(0) scale(1)' : 'translateY(16px) scale(0.9)',
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? 'auto' : 'none',
-        transition: 'transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease, box-shadow 0.3s ease',
+        transition: 'transform 0.25s cubic-bezier(0.16,1,0.3,1), opacity 0.22s ease, border-color 0.2s ease, color 0.2s ease',
       }}
-      onMouseEnter={e => {
-        e.currentTarget.style.transform = 'translateY(-3px) scale(1.1)';
-        e.currentTarget.style.boxShadow = '0 0 30px rgba(223,186,115,0.6), 0 8px 20px rgba(0,0,0,0.4)';
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = 'var(--accent-primary)';
+        e.currentTarget.style.color = 'var(--accent-primary)';
       }}
-      onMouseLeave={e => {
-        e.currentTarget.style.transform = visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.8)';
-        e.currentTarget.style.boxShadow = '0 0 20px rgba(223,186,115,0.4), 0 4px 15px rgba(0,0,0,0.3)';
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = 'var(--border-primary)';
+        e.currentTarget.style.color = 'var(--text-primary)';
       }}
     >
-      <ArrowUp size={20} strokeWidth={2.5} />
+      <ArrowUp size={18} strokeWidth={2.25} />
     </button>
   );
 }

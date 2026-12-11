@@ -1,92 +1,111 @@
-import React from 'react';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, Download } from 'lucide-react';
 import { Github, Linkedin } from '../SocialIcons';
 import './Footer.css';
 
-export default function Footer() {
-  const handleLogoClick = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+const quickLinks = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'resume', label: 'Resume' },
+  { id: 'contact', label: 'Contact' },
+];
 
-  const handleNavClick = (id) => {
+export default function Footer() {
+  const scrollTo = (id) => {
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
-      const topOffset = el.offsetTop - 70;
-      window.scrollTo({
-        top: topOffset,
-        behavior: 'smooth'
-      });
+      window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
     }
   };
 
   return (
-    <footer className="footer">
+    <footer className="site-footer">
       <div className="container">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <div className="footer-brand-title" onClick={handleLogoClick} style={{ cursor: 'pointer' }}>
-              <span className="gradient-text">Rohit Dangi</span>
-              <span className="logo-dot" />
-            </div>
-            <p className="footer-brand-desc">
-              Building premium, highly interactive, and production-ready digital solutions for modern companies. Focused on clean code and exceptional user experience.
+        <div className="footer-main">
+          <div className="footer-brand-col">
+            <a
+              href="#home"
+              className="footer-brand"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo('home');
+              }}
+            >
+              <span className="brand-mark">RD</span>
+              <span>Rohit Dangi</span>
+            </a>
+            <p className="footer-tagline">
+              B.Tech CSE (AI &amp; ML) student focused on Java, Data Structures &amp; Algorithms,
+              and modern Full-Stack Web Development.
             </p>
-            <div className="footer-socials">
-              <a href="https://github.com/rohitddangi" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="GitHub">
-                <Github size={18} />
-              </a>
-              <a href="https://www.linkedin.com/in/rohit-dangi-b1806b33a/" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="LinkedIn">
-                <Linkedin size={18} />
-              </a>
-              <a href="mailto:rohitdangi0829@gmail.com" className="social-icon-btn" aria-label="Email">
-                <Mail size={18} />
-              </a>
-            </div>
           </div>
 
-          <div>
-            <h4 className="footer-col-title">Navigation</h4>
-            <ul className="footer-col-links">
-              <li><a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>About Me</a></li>
-              <li><a href="#skills" onClick={(e) => { e.preventDefault(); handleNavClick('skills'); }}>Skills</a></li>
-              <li><a href="#projects" onClick={(e) => { e.preventDefault(); handleNavClick('projects'); }}>Projects</a></li>
-              <li><a href="#services" onClick={(e) => { e.preventDefault(); handleNavClick('services'); }}>Services</a></li>
-              <li><a href="#experience" onClick={(e) => { e.preventDefault(); handleNavClick('experience'); }}>Timeline</a></li>
-            </ul>
-          </div>
+          <nav aria-label="Footer navigation" className="footer-nav">
+            {quickLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className="footer-nav-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo(link.id);
+                }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-          <div>
-            <h4 className="footer-col-title">Recruiter Quick links</h4>
-            <ul className="footer-col-links">
-              <li><a href="#github" onClick={(e) => { e.preventDefault(); handleNavClick('github'); }}>GitHub Stats</a></li>
-              <li><a href="#resume" onClick={(e) => { e.preventDefault(); handleNavClick('resume'); }}>Resume / CV</a></li>
-              <li><a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Get In Touch</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="footer-col-title">Contact</h4>
-            <div className="footer-contact-details">
-              <div className="footer-contact-item">
-                <Mail size={16} />
-                <span>rohitdangi0829@gmail.com</span>
-              </div>
-              <div className="footer-contact-item">
-                <MapPin size={16} />
-                <span>Bhopal, Madhya Pradesh, India</span>
-              </div>
-            </div>
+          <div className="footer-socials">
+            <a
+              href="/assets/Rohit_Dangi_Resume.pdf"
+              download="Rohit_Dangi_Resume.pdf"
+              className="icon-link-btn"
+              aria-label="Download Resume"
+              title="Download Resume"
+            >
+              <Download size={17} />
+            </a>
+            <a
+              href="https://github.com/rohitddangi"
+              target="_blank"
+              rel="noreferrer"
+              className="icon-link-btn"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <Github size={17} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rohit-dangi-b1806b33a/"
+              target="_blank"
+              rel="noreferrer"
+              className="icon-link-btn"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <Linkedin size={17} />
+            </a>
+            <a
+              href="mailto:rohitdangi0829@gmail.com"
+              className="icon-link-btn"
+              aria-label="Email"
+              title="Email"
+            >
+              <Mail size={17} />
+            </a>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p>&copy; {new Date().getFullYear()} Rohit Dangi. All rights reserved.</p>
-          <p className="footer-credit">
-            Designed &amp; Developed with <span>❤</span> by Rohit Dangi
-          </p>
+          <p className="footer-location">Bhopal, Madhya Pradesh, India</p>
         </div>
       </div>
     </footer>

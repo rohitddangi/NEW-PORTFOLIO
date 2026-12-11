@@ -1,209 +1,232 @@
-import React, { useState, useEffect } from 'react';
-import { Download, Mail, ArrowRight } from 'lucide-react';
+import { Download, ArrowRight, Mail, MapPin, Terminal, Code2, GraduationCap } from 'lucide-react';
 import { Github, Linkedin } from '../SocialIcons';
 import { motion } from 'framer-motion';
 import './Hero.css';
 
-const roles = [
-  'Full-Stack Web Developer',
-  'AI & ML Enthusiast',
-  'React Developer',
-  'Problem Solver',
-];
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.05 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
-const profileVariants = {
-  hidden: { opacity: 0, scale: 0.88 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-  },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], delay },
+  }),
 };
 
 export default function Hero() {
-  const [roleText, setRoleText] = useState('');
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(90);
-
-  useEffect(() => {
-    let timer;
-    const currentFullRole = roles[roleIndex];
-
-    const tick = () => {
-      if (!isDeleting) {
-        setRoleText(currentFullRole.substring(0, roleText.length + 1));
-        setTypingSpeed(90);
-
-        if (roleText === currentFullRole) {
-          timer = setTimeout(() => setIsDeleting(true), 1600);
-          return;
-        }
-      } else {
-        setRoleText(currentFullRole.substring(0, roleText.length - 1));
-        setTypingSpeed(45);
-
-        if (roleText === '') {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
-          return;
-        }
-      }
-
-      timer = setTimeout(tick, typingSpeed);
-    };
-
-    timer = setTimeout(tick, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [roleText, isDeleting, roleIndex]);
-
-  const handleScrollClick = (id) => {
+  const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      window.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' });
+      window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="home" className="hero">
-      <div className="radial-blob blob-purple" />
-      <div className="radial-blob blob-cyan" />
-
+    <section id="home" className="hero-section">
       <div className="container">
-        <div className="section-glass-wrap hero-grid">
-
-          {/* Left Column: Animated Profile */}
-          <motion.div
-            className="hero-profile-area"
-            variants={profileVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <div className="profile-frame-container">
-              <div className="profile-frame-glow" />
-              <div className="profile-ring-outer" />
-              <div className="profile-ring-inner" />
-              <div className="profile-image-wrapper">
-                <img
-                  src="/assets/profile.png"
-                  alt="Rohit Dangi — Full Stack Developer"
-                  className="profile-image"
-                  onError={(e) => {
-                    e.target.src = 'https://ui-avatars.com/api/?name=Rohit+Dangi&background=c5a059&color=000&size=400&bold=true';
-                  }}
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Content */}
-          <motion.div
-            className="hero-content"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.div className="status-badge" variants={itemVariants}>
-              <span className="status-dot" />
-              <span>Available for Internships & Projects</span>
+        <div className="hero-grid">
+          {/* Left Column: Recruiter-Ready Intro & CTAs */}
+          <div className="hero-content">
+            <motion.div
+              className="hero-status-pill"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.02}
+            >
+              <span className="status-pulse" aria-hidden="true" />
+              <span>Open to Software &amp; Web Development Internships</span>
             </motion.div>
 
-            <motion.span className="hero-subtitle" variants={itemVariants}>
-              B.Tech CSE (AI &amp; ML) Student
-            </motion.span>
-
-            <motion.h1 className="hero-title gradient-text" variants={itemVariants}>
-              Rohit Dangi
-            </motion.h1>
-
-            <motion.div className="hero-typing" variants={itemVariants}>
-              <span>I am a&nbsp;</span>
-              <span className="hero-role-text">{roleText}</span>
-              <span className="typing-cursor" />
-            </motion.div>
-
-            <motion.p className="hero-description" variants={itemVariants}>
-              A passionate B.Tech CSE (AI &amp; ML) student specializing in building responsive, user-friendly, and visually stunning web applications. Continuously improving technical skills and exploring the intersection of Web Development and Artificial Intelligence.
+            <motion.p
+              className="hero-kicker"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.07}
+            >
+              Hi, I&apos;m <strong>Rohit Dangi</strong> &mdash; B.Tech CSE (AI &amp; ML) Student
             </motion.p>
 
-            <motion.div className="hero-actions" variants={itemVariants}>
+            <motion.h1
+              className="hero-headline"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.12}
+            >
+              Building reliable web applications with strong{' '}
+              <span className="hero-highlight">Java &amp; DSA</span> foundations.
+            </motion.h1>
+
+            <motion.p
+              className="hero-description"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.18}
+            >
+              Aspiring Software &amp; Full-Stack Developer focused on{' '}
+              <strong>Java</strong>, <strong>Data Structures &amp; Algorithms</strong>, and modern{' '}
+              <strong>React &amp; Node.js</strong> web applications, while exploring practical{' '}
+              <strong>AI/ML</strong> integrations. Seeking Software Engineering, Web Development, and
+              Java Developer internships or entry-level opportunities.
+            </motion.p>
+
+            {/* Primary Focus Chips */}
+            <motion.div
+              className="hero-focus-row"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.22}
+              aria-label="Primary Career Focus"
+            >
+              <span className="tag-pill tag-pill-priority">Java &amp; OOP</span>
+              <span className="tag-pill tag-pill-priority">Data Structures &amp; Algorithms</span>
+              <span className="tag-pill tag-pill-accent">Full-Stack Web (React / Node)</span>
+              <span className="tag-pill">AI / ML</span>
+            </motion.div>
+
+            {/* Primary CTA Buttons */}
+            <motion.div
+              className="hero-cta-row"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.26}
+            >
               <a
                 href="/assets/Rohit_Dangi_Resume.pdf"
                 download="Rohit_Dangi_Resume.pdf"
                 className="btn btn-primary"
-                aria-label="Download Resume"
               >
-                <Download size={18} />
+                <Download size={17} />
                 <span>Download Resume</span>
               </a>
+
               <button
+                type="button"
                 className="btn btn-secondary"
-                onClick={() => handleScrollClick('contact')}
-                aria-label="Contact Me"
+                onClick={() => scrollTo('projects')}
               >
-                <Mail size={18} />
-                <span>Contact Me</span>
+                <span>View Projects</span>
+                <ArrowRight size={17} />
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-ghost hero-contact-btn"
+                onClick={() => scrollTo('contact')}
+              >
+                <Mail size={17} />
+                <span>Contact</span>
               </button>
             </motion.div>
 
-            <motion.div className="hero-socials" variants={itemVariants}>
-              <span className="hero-social-label">Connect</span>
-              <div className="hero-social-links">
-                <a
-                  href="https://github.com/rohitddangi"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="social-icon-btn"
-                  aria-label="GitHub Profile"
-                >
-                  <Github size={18} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/rohit-dangi-b1806b33a/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="social-icon-btn"
-                  aria-label="LinkedIn Profile"
-                >
-                  <Linkedin size={18} />
-                </a>
-                <a
-                  href="mailto:rohitdangi0829@gmail.com"
-                  className="social-icon-btn"
-                  aria-label="Send Email"
-                >
-                  <Mail size={18} />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Scroll CTA */}
-            <motion.button
-              className="hero-scroll-cta"
-              variants={itemVariants}
-              onClick={() => handleScrollClick('about')}
-              aria-label="Scroll to About section"
+            {/* Social Links */}
+            <motion.div
+              className="hero-socials-row"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.32}
             >
-              <ArrowRight size={14} />
-              <span>Explore my work</span>
-            </motion.button>
-          </motion.div>
+              <a
+                href="https://github.com/rohitddangi"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-link"
+                aria-label="GitHub Profile"
+              >
+                <Github size={17} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/rohit-dangi-b1806b33a/"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-link"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin size={17} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="mailto:rohitdangi0829@gmail.com"
+                className="hero-social-link"
+                aria-label="Send Email"
+              >
+                <Mail size={17} />
+                <span>rohitdangi0829@gmail.com</span>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Profile Card & Engineering Snapshot */}
+          <motion.aside
+            className="hero-profile-card surface-card"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.16}
+            aria-label="Developer Profile Summary"
+          >
+            <div className="hero-portrait-wrap">
+              <img
+                src="dist/assets/profile 2.jpeg"
+                alt="Rohit Dangi — Software and Full-Stack Developer"
+                className="hero-portrait-img"
+                onError={(e) => {
+                  e.currentTarget.src =
+                    'https://ui-avatars.com/api/?name=Rohit+Dangi&background=2563eb&color=fff&size=400&bold=true';
+                }}
+              />
+            </div>
+
+            <div className="hero-snapshot-body">
+              <div className="snapshot-header">
+                <div>
+                  <h2 className="snapshot-name">Rohit Dangi</h2>
+                  <p className="snapshot-role">Software &amp; Web Developer</p>
+                </div>
+                <span className="snapshot-year">2024 – 2028</span>
+              </div>
+
+              <div className="snapshot-meta-list">
+                <div className="snapshot-meta-item">
+                  <Terminal size={15} className="snapshot-icon" />
+                  <div>
+                    <span className="snapshot-label">Core Focus</span>
+                    <span className="snapshot-value">Java, DSA, Full-Stack Web</span>
+                  </div>
+                </div>
+
+                <div className="snapshot-meta-item">
+                  <GraduationCap size={15} className="snapshot-icon" />
+                  <div>
+                    <span className="snapshot-label">Degree</span>
+                    <span className="snapshot-value">B.Tech CSE (AI &amp; ML)</span>
+                  </div>
+                </div>
+
+                <div className="snapshot-meta-item">
+                  <Code2 size={15} className="snapshot-icon" />
+                  <div>
+                    <span className="snapshot-label">Problem Solving</span>
+                    <span className="snapshot-value">CodeChef Bronze (50+ Solved)</span>
+                  </div>
+                </div>
+
+                <div className="snapshot-meta-item">
+                  <MapPin size={15} className="snapshot-icon" />
+                  <div>
+                    <span className="snapshot-label">Location</span>
+                    <span className="snapshot-value">Bhopal, Madhya Pradesh, India</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.aside>
         </div>
       </div>
     </section>
